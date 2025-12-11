@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+}
+
+/* Header styles */
+header {
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+.nav-icons img{
+    width: 20px;
+    color: #333;
+    font-size: 20px;
+    margin-left: 20px;
+}
+/* .cart-icon {
+    position: relative;
+}
+.cart-icon::after {
+    content: '2';
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    color: white;
+    font-size: 12px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} */
+
+/* Hero Section */
+.hero {
+    padding: 80px 5% 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+.hero-content {
+    max-width: 550px;
+}
+.hero h1{
+    font-size: 2.3rem;
+    margin-bottom: 30px;
+}
+.hero p {
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+.btn {
+    padding: 14px 32px;
+    background-color: #e91e63;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(233,30,99,0.3);
+    transition: all 0.3s;
+}
+.btn:hover {
+    background: #c2185b;
+    transform: translatey(-3px);
+}
+.hero-image {
+    position: relative;
+}
+.circle-bg {
+    position: absolute;
+    z-index: -1;
+}
+/* Partners styles */
+.partners {
+    text-align: center;
+    padding: 50px 5%;
+    background: #f9f9f9;
+}
+.partners img {
+    height: 40px;
+    margin: 0 25px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.partners img:hover{
+    opacity: 1;
+}
+/* Popular Collection */
+
+.collection {
+    padding: 80px;
+    text-align: center;
+}
+.collection h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+.card:hover{
+    transform: translatey(-10px);
+}
+.card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    padding: 10px;
+}
+.card-content {
+    padding: 10px;
+    text-align: left;
+}
+.card h3{
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+.see-more {
+    margin-top: 50px;
+    color: #e91e63;
+    font-weight: 600;
+    text-decoration: none;
+}
+.featured {
+    padding: 100px 5%;
+    display: flex;
+    gap: 80px;
+    background: #f8f9fa;
+}
+.featured img{
+    max-width: 500px;
+    border-radius: 12px;
+}
+.featured-content h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+} 
+.featured-content p{
+    color: #666;
+    margin-bottom: 30px;
+}
+
+ /* Footer */
+footer {
+    background: #1a1a2e;
+    color: #ddd;
+    text-align: center;
+    padding: 50px 5% 30px;
+}
+footer .logo {
+    color: white;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+footer p {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+.social-icons a {
+    color: #ddd;
+    font-size: 20px;
+    margin: 0 12px;
+    transition: color 0.3s;
+}
+.social-icons a:hover { 
+     color: #e91e63;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 576px) {
+    header {
+        flex-direction: column;
+    }
+   .hero, .featured  {
+    flex-direction: column-reverse;
+    text-align: center;
+    margin-top: -20px;
+   }
+   .partners{
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0;
+   }
+   .partners img{
+    height: 20px;
+    margin: 15px;
+   }
+   .grid{
+    grid-template-columns: repeat(1, 1fr);
+   }
+}

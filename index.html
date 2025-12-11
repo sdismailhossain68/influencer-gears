@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Influencer Products - Start Your Journey</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fff;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+    .logo { font-size: 24px; font-weight: 600; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    .nav-icons a {
+      color: #333;
+      font-size: 20px;
+      margin-left: 20px;
+    }
+    .cart-icon { position: relative; }
+    .cart-icon::after {
+      content: '2';
+      position: absolute;
+      top: -8px; right: -10px;
+      background: #e91e63;
+      color: white;
+      font-size: 12px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 5% 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+    .hero-content { max-width: 550px; }
+    .hero h1 {
+      font-size: 4.8rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { display: block; font-size: 5.5rem; }
+    .hero p {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+    .btn {
+      background: #e91e63;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      box-shadow: 0 4px 15px rgba(233,30,99,0.3);
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      background: #c2185b;
+      transform: translateY(-3px);
+    }
+    .hero-image {
+      position: relative;
+    }
+    .hero-image img {
+      width: 500px;
+      border-radius: 50%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .circle-bg {
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: linear-gradient(135deg, #fdf, #e8f5ff);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    /* Partners */
+    .partners {
+      text-align: center;
+      padding: 50px 5%;
+      background: #f9f9f9;
+    }
+    .partners img {
+      height: 40px;
+      margin: 0 25px;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .partners img:hover { opacity: 1; }
+
+    /* Popular Collection */
+    .collection {
+      padding: 80px 5%;
+      text-align: center;
+    }
+    .collection h2 {
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-10px); }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 20px;
+      text-align: left;
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #e91e63;
+      margin: 8px 0;
+    }
+    .rating {
+      color: #ffa534;
+      margin-bottom: 8px;
+    }
+    .details {
+      font-size: 0.9rem;
+      color: #888;
+    }
+    .see-more {
+      margin-top: 50px;
+      color: #e91e63;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Featured Section */
+    .featured {
+      padding: 100px 5%;
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      background: #f8f9fa;
+    }
+    .featured img {
+      max-width: 500px;
+      border-radius: 12px;
+    }
+    .featured-content h2 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    .featured-content p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a2e;
+      color: #ddd;
+      text-align: center;
+      padding: 50px 5% 30px;
+    }
+    footer .logo {
+      color: white;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    footer p {
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .social-icons a {
+      color: #ddd;
+      font-size: 20px;
+      margin: 0 12px;
+      transition: color 0.3s;
+    }
+    .social-icons a:hover { color: #e91e63; }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero, .featured { flex-direction: column; text-align: center; }
+      .hero h1 { font-size: 3.5rem; }
+      .hero h1 span { font-size: 4rem; }
+      .hero-image img { width: 400px; }
+    }
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero h1 span { font-size: 3.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Influencer products</div>
+    <nav>
+      <ul>
+        <li><a href="">Home</a></li>
+        <li><a href="">Products</a></li>
+        <li><a href="">Sign up</a></li>
+        <li><a href="">Log In</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <a href="#"><i class="fas fa-search"></i></a>
+      <a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Start your Journey as <span>Influencer</span></h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sem vestibulum sed scelerisque eros. Lectus faucibus.</p>
+      <a href="#" class="btn">Preebook now →</a>
+    </div>
+    <div class="hero-image">
+      <div class="circle-bg"></div>
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000&q=80" alt="Camera">
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <div class="partners">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Daraz_logo.png" alt="Daraz" style="height:32px;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/EBay_logo.svg" alt="eBay">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Rakuten_Global_Brand_Logo.svg" alt="Rakuten">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Walmart_logo.svg" alt="Walmart">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Target_logo.svg" alt="Target">
+  </div>
+
+  <!-- Popular Collection -->
+  <section class="collection">
+    <h2>Popular Collection</h2>
+    <div class="grid">
+      <!-- Card 1 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=600" alt="Tripod">
+        <div class="card-content">
+          <h3>Flex Tripod</h3>
+          <div class="price">$50.48</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.99</div>
+          <div class="details">Worldwide shifting available<br>Buyers protection possible!</div>
+        </div>
+      </div>
+      <!-- Repeat similar cards with different images and data -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1544911845-1c4b4c6f8e8e?w=600" alt="Microphone">
+        <div class="card-content">
+          <h3>microphone</h3>
+          <div class="price">$120.25</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.99</div>
+          <div class="details">Worldwide shifting available<br>Buyers protection possible!</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1583399633966-3c1850a8e5e6?w=600" alt="Airbuds">
+        <div class="card-content">
+          <h3>Airbuds</h3>
+          <div class="price">$100.00</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.99</div>
+          <div class="details">Worldwide shifting available<br>Buyers protection possible!</div>
+        </div>
+      </div>
+      <!-- Add more cards as needed (Drone, Light Setup, etc.) -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507582020612-6715c3b7d3a8?w=600" alt="Drone">
+        <div class="card-content">
+          <h3>Drone</h3>
+          <div class="price">$980.25</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.99</div>
+          <div class="details">Worldwide shifting available<br>Buyers protection possible!</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1517423738875-5ce310e977d8?w=600" alt="Light Setup">
+        <div class="card-content">
+          <h3>Light Setup</h3>
+          <div class="price">$1200.00</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.99</div>
+          <div class="details">Worldwide shifting available<br>Buyers protection possible!</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Photoshoot set">
+        <div class="card-content">
+          <h3>Photoshoot set</h3>
+          <div class="price">$820.40</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.99</div>
+          <div class="details">Worldwide shifting available<br>Buyers protection possible!</div>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="see-more">See More →</a>
+  </section>
+
+  <!-- Featured Section -->
+  <section class="featured">
+    <img src="https://images.unsplash.com/photo-1519389951293-0e2fd056c945?w=1000&q=80" alt="Featured Gear">
+    <div class="featured-content">
+      <h2>Featured products at one place</h2>
+      <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+      <a href="#" class="btn">Join Now →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo">Influencer products</div>
+    <p>Copyright © 2025 Influencer products<br>All rights reserved</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-dribbble"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+</body>
+</html>
